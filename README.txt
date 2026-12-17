@@ -5,15 +5,15 @@ Fam Ai ข่าวสด — Production deployment
 จากข่าวสด, มติชน, ประชาชาติธุรกิจ และข่าวหุ้นธุรกิจ ทุกประมาณ 5 นาที
 แสดงพาดหัว/คำโปรยแบบสั้นและลิงก์ไปยังต้นฉบับ
 
-Deploy ขึ้น Vercel
-------------------
-1. เชื่อม repository นี้กับ Vercel และตั้ง Root Directory เป็นค่าเริ่มต้น (repository root)
-2. เลือก Framework Preset: Other; ไม่ต้องตั้ง Build Command, Output Directory หรือ Environment Variables
-3. Deploy ไปยัง Production
+Production
+----------
+เว็บไซต์ที่ deploy แล้ว: https://fam-ai-news.vercel.app
 
-ไฟล์ api/news.py เป็น Vercel Python Function; vercel.json จำกัดเวลา function ไว้ที่ 10 วินาที
-และตั้ง cache ของ RSS ไว้ 5 นาที เพื่อลดการเรียกแหล่งข่าวซ้ำและให้เว็บเสิร์ฟได้ต่อเนื่อง
+Vercel ให้บริการไฟล์หน้าเว็บแบบ static และใช้ api/news.py เป็น Python Function
+โดยตั้ง cache RSS ไว้ 5 นาทีและจำกัดเวลา function 10 วินาทีใน vercel.json
 ไม่มี worker ที่ต้องเปิดค้างไว้ จึงไม่ sleep แบบ web service ฟรีที่หยุดเมื่อไม่มีผู้เข้าชม
+การ deploy ครั้งนี้มาจาก branch arena/b163202f-fam-ai5; โปรเจ็กต์ Vercel ยังไม่ได้ผูก GitHub App
+จึงต้องสั่ง deploy ใหม่หลังเปลี่ยนโค้ด จนกว่าจะเปิดการเชื่อมต่อ repository ใน Vercel
 
 รันทดสอบในเครื่อง
 ------------------
