@@ -1,25 +1,35 @@
-Fam Ai News - Deploy on Render (complete files)
-=================================================
-Files in this zip (4 files):
-  1. index.html          <- website (all-in-one)
-  2. server.py           <- run this! (news server)
-  3. requirements.txt    <- empty, for build step
-  4. README.txt          <- this guide
+Fam Ai ข่าวสด — Production deployment
+====================================
 
-STEPS ON YOUR PHONE:
-1) Unzip this file -> you must see ALL 4 files above
-2) Upload ALL 4 files to your GitHub repo
-   (Add file -> Upload files -> select all 4)
-3) On Render "New Web Service" form, set:
-   - Language      : Python 3   (NOT Docker!)
-   - Branch        : main
-   - Region        : Singapore
-   - Build Command : pip install -r requirements.txt
-   - Start Command : python3 server.py
-   - Instance Type : $0 Free
-   - Environment   : (nothing to set)
-4) Click "Deploy web service" -> wait 2-3 minutes
-   Your site: https://YOUR-PROJECT.onrender.com
+เว็บไซต์นี้เป็นหน้าข่าวภาษาไทยแบบ static พร้อม API ฝั่งเซิร์ฟเวอร์สำหรับดึง RSS
+จากข่าวสด, มติชน, ประชาชาติธุรกิจ และข่าวหุ้นธุรกิจ ทุกประมาณ 5 นาที
+แสดงพาดหัว/คำโปรยแบบสั้นและลิงก์ไปยังต้นฉบับ
 
-Note: free Render sleeps after 15 min without visitors.
-First open may take 30-60 seconds to wake up.
+Deploy ขึ้น Vercel
+------------------
+1. เชื่อม repository นี้กับ Vercel และตั้ง Root Directory เป็นค่าเริ่มต้น (repository root)
+2. เลือก Framework Preset: Other; ไม่ต้องตั้ง Build Command, Output Directory หรือ Environment Variables
+3. Deploy ไปยัง Production
+
+ไฟล์ api/news.py เป็น Vercel Python Function; vercel.json จำกัดเวลา function ไว้ที่ 10 วินาที
+และตั้ง cache ของ RSS ไว้ 5 นาที เพื่อลดการเรียกแหล่งข่าวซ้ำและให้เว็บเสิร์ฟได้ต่อเนื่อง
+ไม่มี worker ที่ต้องเปิดค้างไว้ จึงไม่ sleep แบบ web service ฟรีที่หยุดเมื่อไม่มีผู้เข้าชม
+
+รันทดสอบในเครื่อง
+------------------
+ต้องมี Python 3.10 ขึ้นไปและไม่ต้องติดตั้ง package เพิ่ม
+
+    python3 server.py
+
+จากนั้นเปิด http://localhost:8000
+ตรวจ endpoint ได้ที่ http://localhost:8000/api/health และ http://localhost:8000/api/news
+
+ข้อควรรู้
+---------
+- เว็บและไฟล์ static ให้บริการผ่าน Vercel; RSS endpoint ทำงานเมื่อมีการเรียกใช้งานและใช้ CDN cache
+  จึงเปิดเว็บไซต์ได้ตลอดเวลาโดยไม่ต้องรัน process 24 ชั่วโมง
+- ความสดของ RSS ขึ้นกับสำนักข่าวต้นทางและการให้บริการของแพลตฟอร์มโฮสต์
+- ข่าวที่เพิ่ม/แก้ไขใน News Desk บันทึกใน localStorage ของเบราว์เซอร์เครื่องนั้นเท่านั้น
+  ยังไม่ซิงก์ข้ามเครื่องหรือเผยแพร่ให้ผู้ใช้รายอื่น
+- พาดหัวและคำโปรยเป็นข้อความตัดตอนจากฟีด; โปรดอ่านรายละเอียดและตรวจสอบเงื่อนไขการนำไปใช้
+  ที่เว็บไซต์ต้นทางก่อนนำเนื้อหาไปเผยแพร่ซ้ำ

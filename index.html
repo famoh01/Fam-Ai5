@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Fam Ai ข่าวสด — ไฟล์เดียวจบ สำหรับ GitHub Pages (single file) -->
-<title>Fam Ai ข่าวสด | ทันทุกสถานการณ์ คัดลอกง่ายในคลิกเดียว</title>
-<meta name="description" content="Fam Ai สำนักข่าวสดออนไลน์ รวมข่าวด่วน ประเด็นร้อน พร้อมระบบตัดกอง คัดลอกข่าว-แฮชแท็กได้ในคลิกเดียว และภาพประกอบทุกข่าว">
-<meta property="og:title" content="Fam Ai ข่าวสด">
-<meta property="og:description" content="ข่าวสด ทันทุกสถานการณ์ ระบบตัดกอง + คัดลอกง่ายในคลิกเดียว">
+<!-- Fam Ai ข่าวสด — Live RSS headlines and local newsroom tools -->
+<title>Fam Ai ข่าวสด | ข่าวล่าสุดจากสำนักข่าวไทย</title>
+<meta name="description" content="รวมพาดหัวและคำโปรยข่าวล่าสุดจาก RSS ของสำนักข่าวไทย พร้อมลิงก์ต้นฉบับ ระบบจัดกองข่าว และเครื่องมือคัดลอก">
+<meta property="og:title" content="Fam Ai ข่าวสด | ข่าวล่าสุดจากสำนักข่าวไทย">
+<meta property="og:description" content="ติดตามพาดหัวข่าวล่าสุด พร้อมแหล่งข่าวต้นทางและเครื่องมือจัดกองข่าว">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d2e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <style>
@@ -456,6 +456,10 @@ button.tag:hover { background: var(--brand); border-color: var(--brand); }
   margin: 2.6rem 0 1.15rem; padding-top: 1.8rem; border-top: 2px dashed var(--line);
 }
 .section-divider h2 { font-size: 1.35rem; font-weight: 700; display: flex; align-items: baseline; gap: .55rem; }
+.local-note {
+  color: #475569; background: #fff7ed; border: 1px solid #fed7aa;
+  border-radius: 12px; padding: .7rem .9rem; margin: -.35rem 0 1rem; font-size: .88rem;
+}
 .live-card .card-actions .btn { padding: .42rem .78rem; }
 
 /* ---------- มุมมองข่าวสั้น (เฉพาะหัวข้อ + สรุป) ---------- */
@@ -527,7 +531,7 @@ button.tag:hover { background: var(--brand); border-color: var(--brand); }
 <div class="topline">
   <div class="wrap topline-inner">
     <span id="clock" class="clock">--</span>
-    <span class="topline-right"><span class="live-dot"></span> ถ่ายทอดสด · อัปเดตต่อเนื่อง 24 ชม.</span>
+    <span class="topline-right"><span class="live-dot"></span> ข่าวจาก RSS · ตรวจข่าวใหม่ทุก 5 นาที</span>
   </div>
 </div>
 
@@ -609,6 +613,7 @@ button.tag:hover { background: var(--brand); border-color: var(--brand); }
     <div class="section-divider">
       <h2>ข่าวในกองบรรณาธิการของคุณ <span class="count" id="newsCount"></span></h2>
     </div>
+    <p class="local-note">ℹ️ ข่าวที่เพิ่มหรือแก้ไขในกองบรรณาธิการจะเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ยังไม่ซิงก์หรือเผยแพร่ให้ผู้ใช้อื่นเห็น</p>
     <div class="section-head">
       <div class="view-toggle">
         <button class="chip active" data-view="full">📰 การ์ดข่าวเต็ม</button>
@@ -643,10 +648,7 @@ button.tag:hover { background: var(--brand); border-color: var(--brand); }
 
     <section class="panel panel-about">
       <h3 class="panel-title"><span class="panel-icon">ℹ️</span> เกี่ยวกับเรา</h3>
-      <p><strong>Fam Ai ข่าวสด</strong> สำนักข่าวออนไลน์ที่มาพร้อมระบบ
-      <strong>ตัดกอง</strong> (กองบรรณาธิการ) และปุ่ม
-      <strong>คัดลอกข่าว 1 คลิก</strong> — ได้ทั้งเนื้อหาและแฮชแท็ก
-      พร้อมใช้โพสต์ต่อทันที</p>
+      <p><strong>Fam Ai ข่าวสด</strong> รวบรวมพาดหัวและคำโปรยจาก RSS ของสำนักข่าวไทย พร้อมลิงก์ไปอ่านต้นฉบับ และเครื่องมือจัดกองข่าวส่วนตัว</p>
       <button class="btn btn-brand btn-block" id="btnOpenDesk2">✂️ เปิดระบบตัดกอง</button>
     </section>
   </aside>
@@ -674,8 +676,7 @@ button.tag:hover { background: var(--brand); border-color: var(--brand); }
         </span>
         <span class="brand-text"><strong>Fam <em>Ai</em></strong><small>ข่าวสด ทันทุกสถานการณ์</small></span>
       </div>
-      <p class="footer-desc">สำนักข่าวสดออนไลน์ รวมข่าวด่วน ประเด็นร้อน และเรื่องราวน่าสนใจ
-      พร้อมระบบตัดกองและคัดลอกข่าวที่ง่ายที่สุด</p>
+      <p class="footer-desc">รวมพาดหัวและคำโปรยจากฟีด RSS ของสำนักข่าวไทย พร้อมเครดิตและลิงก์ไปยังแหล่งข่าวต้นฉบับ</p>
     </div>
     <div>
       <h4>หมวดหมู่ข่าว</h4>
@@ -694,21 +695,22 @@ button.tag:hover { background: var(--brand); border-color: var(--brand); }
         <li>✂️ ระบบตัดกอง (News Desk)</li>
         <li>📋 คัดลอกข่าว 1 คลิก</li>
         <li>#️⃣ แฮชแท็กอัตโนมัติ 10–20 แท็ก</li>
-        <li>🖼️ ภาพประกอบทุกข่าว</li>
-        <li>📌 ปักหมุดข่าวเด่น-ข่าวด่วน</li>
+        <li>🖼️ ภาพจากฟีดต้นทางเมื่อมี</li>
+        <li>📌 เครื่องมือจัดกองข่าวส่วนตัว</li>
       </ul>
     </div>
     <div>
-      <h4>ติดต่อ</h4>
+      <h4>แหล่งข่าวต้นทาง</h4>
       <ul class="footer-links">
-        <li>✉️ news@famai.example</li>
-        <li>☎️ 02-000-0000</li>
-        <li>📍 Pran Buri, Prachuap Khiri Khan</li>
+        <li><a href="https://www.khaosod.co.th/" target="_blank" rel="noopener noreferrer">ข่าวสด ↗</a></li>
+        <li><a href="https://www.matichon.co.th/" target="_blank" rel="noopener noreferrer">มติชน ↗</a></li>
+        <li><a href="https://www.prachachat.net/" target="_blank" rel="noopener noreferrer">ประชาชาติธุรกิจ ↗</a></li>
+        <li><a href="https://www.kaohoon.com/" target="_blank" rel="noopener noreferrer">ข่าวหุ้นธุรกิจ ↗</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    © 2026 Fam Ai ข่าวสด · เว็บไซต์ตัวอย่างเพื่อการสาธิตระบบ · ข้อมูลข่าวในเว็บเป็นเรื่องสมมติ
+    © 2026 Fam Ai ข่าวสด · พาดหัวและข้อความตัดตอนจาก RSS พร้อมลิงก์ต้นฉบับ · โปรดตรวจสอบรายละเอียดจากสำนักข่าวต้นทาง
   </div>
 </footer>
 
@@ -1030,7 +1032,7 @@ window.FAMAI_GLOBAL_TAGS = [
       (n.tags || []).join(' ') + '\n' + footerNote(n), 'ข่าวพร้อมแฮชแท็ก');
   }
 
-  /* ---------- ข่าวสดจริง: /api/news (server.py) หรือ proxy (GitHub Pages) ---------- */
+  /* ---------- ข่าวสดจาก API ฝั่งเซิร์ฟเวอร์ (Vercel/local) ---------- */
   var LIVE_FEEDS = [
     { name: 'ข่าวสด', key: 'khaosod', url: 'https://www.khaosod.co.th/feed', color: '#e11d2e' },
     { name: 'มติชน', key: 'matichon', url: 'https://www.matichon.co.th/feed', color: '#0369a1' },
@@ -1046,6 +1048,12 @@ window.FAMAI_GLOBAL_TAGS = [
   function imgFromHtml(s) {
     var m = String(s || '').match(/<img[^>]+src=["']([^"']+)["']/i);
     return m ? m[1] : null;
+  }
+  function safeHttpUrl(value) {
+    try {
+      var url = new URL(String(value || '').trim(), window.location.href);
+      return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+    } catch (e) { return ''; }
   }
   function liveTags(source, category) {
     var tags = (window.FAMAI_GLOBAL_TAGS || []).slice(0, 10);
@@ -1063,13 +1071,13 @@ window.FAMAI_GLOBAL_TAGS = [
     return {
       id: hashId(o.link || o.title || String(Math.random())),
       title: stripTags(o.title) || '(ไม่มีหัวข้อ)',
-      link: o.link || '#',
+      link: safeHttpUrl(o.link) || '#',
       excerpt: stripTags(o.excerpt || o.body || '').slice(0, 220),
       body: stripTags(o.body || o.excerpt || '').slice(0, 700),
       category: o.category || 'ข่าว',
       source: feed.name,
       sourceColor: feed.color,
-      image: o.image || imgFromHtml(o.body || o.excerpt) || null,
+      image: safeHttpUrl(o.image || imgFromHtml(o.body || o.excerpt)) || null,
       time: o.time || new Date().toISOString(),
       breaking: false,
       pinned: false,
@@ -1147,15 +1155,16 @@ window.FAMAI_GLOBAL_TAGS = [
     renderAll();
     if (!silent) showToast('อัปเดตข่าวสดแล้ว ' + state.live.length + ' ข่าว');
   }
-  function loadLive(silent) {
+  function loadLive(silent, forceRefresh) {
     var g = document.getElementById('liveGrid');
     if (!silent && g && !state.live.length) {
       g.innerHTML = '<div class="loading">📡 กำลังโหลดข่าวสดจากสำนักข่าว...</div>';
     }
-    fetch('/api/news', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('no api'); return r.json(); })
+    var apiUrl = '/api/news' + (forceRefresh ? '?refresh=1&_=' + Date.now() : '');
+    fetch(apiUrl, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('news api unavailable'); return r.json(); })
       .then(function (d) {
-        if (!d || !d.ok || !d.items) throw new Error('bad');
+        if (!d || !d.ok || !d.items) throw new Error('no live items');
         applyLive(d.items, silent);
       })
       .catch(function () {
@@ -1168,9 +1177,12 @@ window.FAMAI_GLOBAL_TAGS = [
           if (items.length) {
             applyLive(items.slice(0, 80), silent);
           } else {
-            state.liveError = 'โหลดข่าวสดไม่สำเร็จ — ตรวจสอบอินเทอร์เน็ต หรือรันผ่าน server.py';
+            state.liveError = 'ระบบดึงข่าวสดขัดข้องชั่วคราว กรุณาลองรีเฟรชอีกครั้งภายหลัง';
             renderLive();
           }
+        }).catch(function () {
+          state.liveError = 'ระบบดึงข่าวสดขัดข้องชั่วคราว กรุณาลองรีเฟรชอีกครั้งภายหลัง';
+          renderLive();
         });
       });
   }
@@ -1317,7 +1329,7 @@ window.FAMAI_GLOBAL_TAGS = [
     if (!items.length) items = state.news.slice(0, 6);
     if (!items.length) {
       document.getElementById('tickerTrack').innerHTML =
-        '<span class="ticker-item"><span class="ticker-dot"></span>กำลังรอข่าวสด... เปิดเว็บผ่าน server.py เพื่อดึงข่าวจริง</span>';
+        '<span class="ticker-item"><span class="ticker-dot"></span>กำลังรอข่าวจากแหล่งข่าวต้นทาง...</span>';
       return;
     }
     var one = items.map(function (n) {
@@ -1774,7 +1786,7 @@ window.FAMAI_GLOBAL_TAGS = [
       btnRefresh.addEventListener('click', function () {
         state.live = [];
         state.liveError = null;
-        loadLive(false);
+        loadLive(false, true);
       });
     }
     setInterval(function () { loadLive(true); }, 300000);
